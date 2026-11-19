@@ -145,6 +145,7 @@ run = "layout floating"
 ########################################
 # Application to terminal workspace
 ########################################
+# Ghostty
 [[on-window-detected]]
     if.app-id = 'com.mitchellh.ghostty'
     run = 'move-node-to-workspace M'
@@ -152,17 +153,23 @@ run = "layout floating"
 ########################################
 # Application to reference workspace
 ########################################
+# Google Chrome
 [[on-window-detected]]
     if.app-id = 'com.google.Chrome'
     run = 'move-node-to-workspace O'
-
+# Arto
 [[on-window-detected]]
     if.app-id = 'com.lambdalisue.Arto'
+    run = 'move-node-to-workspace O'
+# RainDrop
+[[on-window-detected]]
+    if.app-id = 'io.raindrop.macapp'
     run = 'move-node-to-workspace O'
 
 ########################################
 # Application to chat workspace
 ########################################
+# Slack
 [[on-window-detected]]
     if.app-id = 'com.tinyspeck.slackmacgap'
     run = 'move-node-to-workspace C'
@@ -170,11 +177,10 @@ run = "layout floating"
 ########################################
 # Application to metting workspace
 ########################################
-
+# Zoom
 [[on-window-detected]]
     if.app-id = 'us.zoom.xos'
     run = 'move-node-to-workspace V'
-
 # Google Meet
 [[on-window-detected]]
     if.app-id = 'com.google.Chrome.app.kjgfgldnnfoeklkmfkjfagphfepbbdan'
@@ -183,6 +189,7 @@ run = "layout floating"
 ########################################
 # Calender window
 ########################################
+# Rambox
 [[on-window-detected]]
     if.app-id = 'com.rambox'
     run = 'move-node-to-workspace 1'
@@ -190,21 +197,23 @@ run = "layout floating"
 ########################################
 # AI agent window
 ########################################
+# ChatGPT
 [[on-window-detected]]
     if.app-id = 'com.openai.chat'
     run = 'move-node-to-workspace 2'
-
+# Gemini
 [[on-window-detected]]
     if.app-id = 'com.google.GeminiMacOS'
     run = 'move-node-to-workspace 2'
-
+# Claude
 [[on-window-detected]]
     if.app-id = 'com.anthropic.claudefordesktop'
     run = 'move-node-to-workspace 2'
 
 ########################################
-# Music window
+# Music Player window
 ########################################
+# Spotify
 [[on-window-detected]]
     if.app-id = 'com.spotify.client'
     run = 'move-node-to-workspace 3'
@@ -212,10 +221,15 @@ run = "layout floating"
 ########################################
 # Other Reference window
 ########################################
+# Miro
 [[on-window-detected]]
     if.app-id = 'com.electron.realtimeboard'
     run = 'move-node-to-workspace 4'
-
+# Asana
 [[on-window-detected]]
     if.app-id = 'com.electron.asana'
+    run = 'move-node-to-workspace 4'
+# Figma
+[[on-window-detected]]
+    if.app-id = 'com.figma.Desktop'
     run = 'move-node-to-workspace 4'
