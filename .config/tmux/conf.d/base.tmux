@@ -30,3 +30,9 @@ set -g focus-events on
 
 # Enable neitive scrollbar
 set -g pane-scrollbars off
+
+# Notifications from Claude Code in sbx containers (OSC passthrough + bell)
+set -g allow-passthrough on
+set -g monitor-bell on
+set-hook -g alert-bell 'select-pane -t "#{hook_pane}" -P "bg=#3a2a2a"'
+set-hook -g pane-focus-in 'select-pane -P "default"'
