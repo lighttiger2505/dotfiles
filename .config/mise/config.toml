@@ -13,8 +13,8 @@ trusted_config_paths = [
 
 [tools]
 # Golang
-go = "1.26.2"
-golangci-lint = "2.11.4"
+go = "1.27"
+golangci-lint = "2.15"
 "go:golang.org/x/tools/gopls" = "latest"
 "go:github.com/lighttiger2505/liary" = "latest"
 "go:github.com/lighttiger2505/mcm" = "latest"
