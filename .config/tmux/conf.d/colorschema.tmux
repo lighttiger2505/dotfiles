@@ -43,7 +43,7 @@ set -g status-right-style "bg=#{@my-color-mauve},fg=#{@my-color-base}"
 setw -g window-status-style "bg=#{@my-color-surface2},fg=#{@my-color-text2}"
 setw -g window-status-current-style "bg=#{@my-color-peach},fg=#{@my-color-base}"
 setw -g window-status-activity-style "bg=#{@my-color-red},fg=#{@my-color-base}"
-setw -g window-status-bell-style "bg=#{@my-color-yellow},fg=#{@my-color-base}"
+setw -g window-status-bell-style "bg=#{@my-color-red},fg=#{@my-color-base},bold"
 
 setw -g pane-border-style "bg=#{@my-color-surface0},fg=#{@my-color-overlay0}"
 setw -g pane-active-border-style "bg=#{@my-color-lavender},fg=#{@my-color-base}"
