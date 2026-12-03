@@ -10,6 +10,7 @@ theme = Catppuccin Mocha
 
 macos-option-as-alt = left
 mouse-hide-while-typing = true
+copy-on-select = clipboard
 
 keybind = cmd+n=ignore
 keybind = cmd+p=ignore
