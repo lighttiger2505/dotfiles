@@ -203,31 +203,8 @@ function ai-review-github-pr() {
 }
 alias airev=ai-review-github-pr
 
-function github-pr-review-fzf() {
-    local selected=$(
-        gh pr list \
-            --search "org:MobilityTechnologies review-requested:@me -label:dependencies sort:updated-desc" \
-            --json number,headRepositoryOwner,headRepository,title,updatedAt,reviewRequests \
-            --jq '
-                .[] 
-                | select(any(.reviewRequests[]; .login == "go-toshikazu-ohashi")) 
-                | "\(.number)\t\(.headRepositoryOwner.login)/\(.headRepository.name)\t\(.title)\t\(.updatedAt)"
-            ' \
-            | fzf --reverse --prompt='Select PR> '
-    )
-    [[ -z $selected ]] && return 0
-    local prNum=$(awk -F'\t' '{print $1}' <<<"$selected")
-
-    wt switch "pr:${prNum}"
-    git pull --rebase
-    local baseBranch=$(gh pr status --json baseRefName -q '.currentBranch.baseRefName')
-    git fetch origin "$baseBranch":"$baseBranch"
-    nvim -c ":OpenDiffviewPR"
-}
-alias prrevf=github-pr-review-fzf
-
 function github-pr-review-all-fzf() {
-    # Cross-repo version of prrevf: select from review-requested PRs in the org, then cd to the local repo.
+    # Select from review-requested PRs in the org across repos, then cd to the local repo.
     # Only PRs where I am requested directly (team requests are excluded).
     local selected=$(
         gh api graphql \
@@ -264,7 +241,7 @@ function github-pr-review-all-fzf() {
     git fetch origin "$baseBranch":"$baseBranch"
     nvim -c ":OpenDiffviewPR"
 }
-alias prrevfa=github-pr-review-all-fzf
+alias prrev=github-pr-review-all-fzf
 
 function get_repo_local_dir() {
     local repo="$1"
