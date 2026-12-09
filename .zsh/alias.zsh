@@ -187,6 +187,14 @@ github-pr-checkout-same-repo() {
   target=$(printf '%s' "$url" | sed -E 's#^https://github\.com/([^/]+/[^/]+)/pull/[0-9]+.*#\1#' | tr 'A-Z' 'a-z')
   current=$(gh repo view --json nameWithOwner -q .nameWithOwner | tr 'A-Z' 'a-z')
   if [ "$target" = "$current" ]; then
+    # Update the PR base branch before checkout
+    local baseBranch
+    baseBranch=$(gh pr view "$url" --json baseRefName -q .baseRefName) || return 1
+    if [ "$(git branch --show-current)" = "$baseBranch" ]; then
+      git pull --ff-only origin "$baseBranch" || return 1
+    else
+      git fetch origin "$baseBranch":"$baseBranch" || return 1
+    fi
     gh pr checkout "$url"
   else
     echo "別リポジトリのPRです: $target（現在: $current）" >&2
@@ -307,7 +315,7 @@ function github-pr-checks-notify() {
     fi
     return $rc
 }
-alias prwait=github-pr-checks-notify
+alias prch=github-pr-checks-notify
 
 function github-pr-merge-queue-notify() {
     # Watch the given PR URL until it is merged via the merge queue, then send a notification.
