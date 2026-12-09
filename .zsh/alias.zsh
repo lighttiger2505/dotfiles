@@ -243,6 +243,115 @@ function github-pr-review-all-fzf() {
 }
 alias prrev=github-pr-review-all-fzf
 
+function github-pr-mine-all-fzf() {
+    # Select from my own open PRs in the org across repos, then cd to the local repo.
+    local selected=$(
+        gh api graphql \
+            -f q="org:MobilityTechnologies is:pr is:open author:@me sort:updated-desc" \
+            -f query='query($q: String!) {
+              search(query: $q, type: ISSUE, first: 100) {
+                nodes {
+                  ... on PullRequest {
+                    number title updatedAt
+                    repository { nameWithOwner }
+                  }
+                }
+              }
+            }' \
+            --jq '.data.search.nodes[]
+                | "\(.number)\t\(.repository.nameWithOwner)\t\(.title)\t\(.updatedAt)"' \
+            | fzf --reverse --prompt='Select my PR> '
+    )
+    [[ -z $selected ]] && return 0
+
+    local prNum=$(awk -F'\t' '{print $1}' <<<"$selected")
+    local repo=$(awk -F'\t' '{print $2}' <<<"$selected")
+    local localDir=$(get_repo_local_dir "$repo")
+    if [[ $? -ne 0 ]]; then
+        return 1
+    fi
+
+    cd "$localDir" || return 1
+    wt switch "pr:${prNum}"
+    git pull --rebase
+    local baseBranch=$(gh pr status --json baseRefName -q '.currentBranch.baseRefName')
+    git fetch origin "$baseBranch":"$baseBranch"
+    nvim -c ":OpenDiffviewPR"
+}
+alias prmine=github-pr-mine-all-fzf
+
+function github-pr-checks-notify() {
+    # Wait for all checks of the given PR URL to finish, then send a notification.
+    local url="$1"
+    if [[ -z $url ]]; then
+        echo "usage: prwait <pull-request-url>" >&2
+        return 1
+    fi
+
+    local title=$(gh pr view "$url" --json title -q .title) || return 1
+
+    gh pr checks "$url" --watch --interval 10
+    local rc=$?
+
+    local result="Checks passed"
+    local sound="Hero"
+    if [[ $rc -ne 0 ]]; then
+        result="Checks failed"
+        sound="Basso"
+    fi
+
+    if command -v terminal-notifier >/dev/null; then
+        terminal-notifier -title "$result" -message "$title" -open "$url" -sound "$sound"
+    else
+        osascript -e "display notification \"${title}\" with title \"${result}\" sound name \"${sound}\""
+    fi
+    return $rc
+}
+alias prwait=github-pr-checks-notify
+
+function github-pr-merge-queue-notify() {
+    # Watch the given PR URL until it is merged via the merge queue, then send a notification.
+    # Also notifies if the PR is removed from the queue or closed.
+    local url="$1"
+    if [[ -z $url ]]; then
+        echo "usage: prmq <pull-request-url>" >&2
+        return 1
+    fi
+
+    local title=$(gh pr view "$url" --json title -q .title) || return 1
+
+    local seenInQueue=false
+    local result sound rc
+    while true; do
+        local info=$(gh pr view "$url" --json state,isInMergeQueue -q '"\(.state) \(.isInMergeQueue)"') || return 1
+        local state=${info%% *}
+        local inQueue=${info##* }
+
+        if [[ $state == MERGED ]]; then
+            result="Merged"; sound="Hero"; rc=0
+            break
+        elif [[ $state == CLOSED ]]; then
+            result="Closed without merge"; sound="Basso"; rc=1
+            break
+        elif [[ $inQueue == true ]]; then
+            seenInQueue=true
+        elif [[ $seenInQueue == true ]]; then
+            result="Removed from merge queue"; sound="Basso"; rc=1
+            break
+        fi
+        sleep 15
+    done
+
+    echo "$result: $title"
+    if command -v terminal-notifier >/dev/null; then
+        terminal-notifier -title "$result" -message "$title" -open "$url" -sound "$sound"
+    else
+        osascript -e "display notification \"${title}\" with title \"${result}\" sound name \"${sound}\""
+    fi
+    return $rc
+}
+alias prmq=github-pr-merge-queue-notify
+
 function get_repo_local_dir() {
     local repo="$1"
 
