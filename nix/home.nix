@@ -27,6 +27,8 @@
     tig
     rtk
     tmux
+    dua
+    terminal-notifier
     neovim
     zsh-patina
     hackgen-nf-font
