@@ -209,6 +209,10 @@ run = "layout floating"
 [[on-window-detected]]
     if.app-id = 'com.anthropic.claudefordesktop'
     run = 'move-node-to-workspace 2'
+# Claude Duet
+[[on-window-detected]]
+    if.app-id = 'Q6L2SF6YDW.com.anthropic.aibo.macOS.v2'
+    run = 'move-node-to-workspace 2'
 
 ########################################
 # Music Player window
