@@ -20,7 +20,7 @@ golangci-lint = "2.15"
 "go:github.com/lighttiger2505/mcm" = "latest"
 "go:github.com/sqls-server/sqls" = "latest"
 # Node.js
-node = "25"
+node = "26"
 "npm:biome" = "latest"
 "npm:typescript" = "latest"
 "npm:typescript-language-server" = "latest"
