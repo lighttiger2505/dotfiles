@@ -50,6 +50,7 @@
       "Bash(git push -f*)"
     ]
   },
+  "model": "opus",
   "hooks": {
     "Notification": [
       {
@@ -74,13 +75,21 @@
     "typescript-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
     "worktrunk@worktrunk": true,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "lighttiger-skills@lighttiger-skills": true,
+    "skill-creator@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "worktrunk": {
       "source": {
         "source": "github",
         "repo": "max-sixty/worktrunk"
+      }
+    },
+    "lighttiger-skills": {
+      "source": {
+        "source": "github",
+        "repo": "lighttiger2505/skills"
       }
     }
   },
@@ -92,6 +101,5 @@
       "Working"
     ]
   },
-  "defaultMode": "auto",
-  "model": "opus"
+  "defaultMode": "auto"
 }
