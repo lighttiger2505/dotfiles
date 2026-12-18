@@ -7,6 +7,7 @@
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": ""
   },
   "permissions": {
+    "defaultMode": "auto",
     "allow": [
       "Bash(find:*)",
       "Bash(gh pr create:*)",
@@ -26,7 +27,7 @@
       "Bash(grep:*)",
       "Bash(ls:*)",
       "Bash(make build:*)",
-      "Bash(mate test:*)",
+      "Bash(make test:*)",
       "Bash(pnpm:*)",
       "Bash(sed:*)",
       "Bash(tmux rename-session:*)",
@@ -66,7 +67,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": ".claude/statusline.sh",
+    "command": "$HOME/.claude/statusline.sh",
     "padding": 0
   },
   "enabledPlugins": {
@@ -100,6 +101,5 @@
     "verbs": [
       "Working"
     ]
-  },
-  "defaultMode": "auto"
+  }
 }
