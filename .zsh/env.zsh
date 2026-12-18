@@ -9,6 +9,8 @@ export LANGUAGE=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 export LC_CTYPE=en_US.UTF-8
 export LANG=en_US.UTF-8
+# Disable tmux auto start (see tmux.zsh)
+export NO_TMUX=1
 # golang
 export GOPATH=$HOME/go
 export GO111MODULE=auto
