@@ -23,7 +23,7 @@ Personal dotfiles (zsh, Neovim, tmux, terminal emulators, Linux WMs, etc.), not 
 - **Neovim** (`.config/nvim`): `init.lua` requires `config.*` modules in order, then lazy.nvim (`config/lazy.lua`, `defaults.lazy = true`) imports every spec in `lua/plugins/*.lua` (one file per theme: lsp, git, ui, ...). Lockfile: `lazy-lock.json`.
 - **Tool versions**: `mise` (`.config/mise/config.toml`).
 - **Multiple desktops**: macOS (aerospace, ghostty, wezterm, kitty, alacritty) and Linux (i3, sway, hypr, waybar, wofi, dunst) configs coexist; tmux config is split into `.config/tmux/conf.d/*.tmux` sourced from `tmux.conf`.
-- **Claude Code config** lives in `.claude/` (`settings.json`, `agents/`, `rules/`, `statusline.sh`, `notification.sh`).
+- **Claude Code config** lives in `.claude/` (`settings.json`, `agents/`, `rules/`, `statusline.sh`).
 - **Git**: `.gitmessage.txt` / `.gitmessage-ja.txt` are commit templates; `worktrunk` (`wt`) config is in `.config/worktrunk/`.
 
 ## Conventions
