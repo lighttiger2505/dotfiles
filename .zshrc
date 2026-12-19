@@ -27,3 +27,7 @@ src $HOME/.zsh/tmux.zsh
 src $HOME/.zsh/command_hook_sync.zsh
 src $HOME/.zsh/plugin.zsh
 zsh-defer source $HOME/.zsh/command_hook_lazy.zsh
+
+if [ -n "$REX_BIN_DIR" ]; then
+    export PATH="$REX_BIN_DIR:$PATH"
+fi
