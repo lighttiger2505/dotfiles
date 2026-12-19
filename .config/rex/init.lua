@@ -47,6 +47,26 @@ rex.bind("ctrl+t>shift+x", "client.tab.close")
 rex.bind("ctrl+t>shift+d", "session.close")
 rex.bind("alt+m", "pane.zoom")
 
+-- Open tig status in a floating pane at the focused pane's directory
+rex.action{
+  name  = "tig_popup",
+  title = "Open tig in Floating Pane",
+  run   = function(ctx)
+    local proc = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
+    local cwd = proc and proc.foreground and proc.foreground.cwd
+    local _, err = rex.session.new_layer{
+      bounds = { 0.05, 0.05, 0.9, 0.9 },
+      focus  = true,
+      layout = rex.layout.block{
+        flavor  = "com.superlogical.terminal.shell",
+        options = { command = { "tig", "status" }, cwd = cwd },
+      },
+    }
+    if err ~= nil then error(err, 0) end
+  end,
+}
+rex.bind("alt+o", "tig_popup")
+
 -- Alacritty
 rex.bind("ctrl+0", "client.font.reset")
 rex.bind("ctrl+=", "client.font.increase")
