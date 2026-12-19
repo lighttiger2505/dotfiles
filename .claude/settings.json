@@ -53,17 +53,6 @@
   },
   "model": "opus",
   "hooks": {
-    "Notification": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/notification.sh"
-          }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "hooks": [
