@@ -9,3 +9,5 @@ GTAGS
 .python-version
 .mypy_cache/
 vendor/
+
+**/.claude/settings.local.json
