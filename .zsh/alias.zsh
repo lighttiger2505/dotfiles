@@ -528,7 +528,18 @@ alias al='fzf_alias_exec'
 #####################################################################
 # Claude Code
 #####################################################################
-alias cc='claude'
+claude-at-project-root() {
+  # In a linked worktree, start claude at the main repository root.
+  local gitdir common
+  gitdir=$(git rev-parse --path-format=absolute --git-dir 2>/dev/null)
+  common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
+  if [[ -n "$gitdir" && "$gitdir" != "$common" ]]; then
+    (cd "${common%/.git}" && claude "$@")
+  else
+    claude "$@"
+  fi
+}
+alias cc=claude-at-project-root
 alias ccao='claude --model opus --effort high --permission-mode auto'
 claude-ultracode() {
   claude --model opus --settings '{"ultracode": true}' --permission-mode auto
