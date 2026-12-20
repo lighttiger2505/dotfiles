@@ -73,3 +73,24 @@ Rust製の代替のモダンツールがインストール済みです。シェ�
 - `rg`/`fd` はデフォルトで `.gitignore` を尊重し、隠しファイルをスキップする。対象に含めたい場合: `rg -uu` / `fd -HI`。
 - `rg`/`fd`/`sd` が利用できない場合に限り `grep`/`find`/`sed` にフォールバックする。
 - 単純な検索では Bash 経由より組み込みの Grep/Glob ツールを優先する。
+
+# タスクの自動記録
+
+ユーザーはタスクリストを読み取るサイドバーで進捗を追っているので、頼まれなくても作業をタスクとして記録すること。
+
+- 3回以上のツール呼び出しが必要な作業では、最初の呼び出しの前に、必ず TaskCreate で作業を3〜7程度のステップに分割する。
+- 作業が軽く見える場合、読み取りだけの場合、並列で呼び出す場合も同様。1〜2回のツール呼び出しで答えられる質問だけは例外とする。
+- 各タスクの subject は、ユーザーが使っている言語で短いステップとして書く。
+- すべてのタスクに metadata `{"goal": "<今の依頼が目指すことを、ユーザーの言語で40字程度の1行で書いたもの>"}` を付ける。サイドバーはこれを見出しとして使う。依頼が短い返事だけでも、会話の流れから goal を導き出す。
+- ステップを始めるときは TaskUpdate で in_progress にし、終わったらすぐ completed にする。更新は1件ずつ行い、in_progress は同時に1件だけにする。
+- 同じ goal の中でステップが増えたり変わったりした場合は、同じ goal でタスクを追加・更新し、不要になったタスクは deleted にする。
+- goal が変わったら、まず古い goal のタスクを completed か deleted にして pending や in_progress のまま残らないようにしてから、新しい goal でタスクを作る。サイドバーには最新の goal だけが表示される。
+- goal のないタスクがあれば、TaskUpdate で metadata に goal を追加する。
+- タスク用のツールが使えない場合は、使わずにそのまま作業を続ける。
+
+# 開発の規約
+
+- コードを変更する前に、最新のデフォルトブランチを基点にした worktree で作業する(すでに worktree 内なら不要)。
+  - `git fetch origin && wt switch --create <branch> --base origin/<default-branch> --path .claude/worktrees/<branch> --no-cd` を実行する。既存のブランチを使う場合は `--create` / `--base` を付けない。
+  - `EnterWorktree`(`path` 指定)で worktree に入り、必要なら依存関係をインストールする。
+  - `EnterWorktree` は `.claude/worktrees/` 配下の worktree しか受け付けないため、`--path` を指定する。
